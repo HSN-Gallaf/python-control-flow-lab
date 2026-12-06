@@ -174,7 +174,21 @@ def determine_season():
     month = input('Enter the month of the year (Jan - Dec):').lower()
     day = int(input('Enter the day of the month:'))
 
+    if day > 31 or day < 1:
+        print('Invalid day')
+        return
     
+    if month in ['jan', 'feb'] or (month == 'dec' and day > 21) or (month == 'mar' and day < 20):
+        print('Winter')
+    elif month in ['apr', 'may'] or (month == 'mar' and day > 19) or (month == 'jun' and day < 21):
+        print('Spring')
+    elif month in ['jul', 'aug'] or (month == 'jun' and day > 20) or (month == 'sep' and day < 22):
+        print('Summer')
+    elif month in ['oct', 'nov'] or (month == 'sep' and day > 21) or (month == 'dec' and day < 21):
+        print('Fall')
+    else:
+        print('Invalid month')
+        return
 
 # Call the function
 determine_season()
