@@ -10,14 +10,14 @@
 # - Use a conditional statement to check if `python_is_fun` is `True`.
 # - If `python_is_fun` is `True`, print the message "Python is fun!"
 
-def print_greeting():
-    # Your code goes here. Remember to indent!
-    python_is_fun = True
-    if python_is_fun:
-        print("Python is fun!")
+# def print_greeting():
+#     # Your code goes here. Remember to indent!
+#     python_is_fun = True
+#     if python_is_fun:
+#         print("Python is fun!")
 
-# Call the function
-print_greeting()
+# # Call the function
+# print_greeting()
 
 
 # Exercise 1: Vowel or Consonant
@@ -37,19 +37,19 @@ print_greeting()
 # - Utilize the `in` operator to check for vowels.
 # - Ensure to provide feedback for non-alphabetical or invalid entries.
 
-def check_letter():
-    letter = input('enter a letter (a-z or A-Z):').lower()
+# def check_letter():
+#     letter = input('enter a letter (a-z or A-Z):').lower()
 
-    if letter in 'aeiou':
-        print(f'The letter {letter} is a vowel.')
-    elif letter in 'qwrtypsdfghjklzxcvbnm': 
-        print(f'The letter {letter} is a consonant.')
-    else:
-        print('invalid entries')
+#     if letter in 'aeiou':
+#         print(f'The letter {letter} is a vowel.')
+#     elif letter in 'qwrtypsdfghjklzxcvbnm': 
+#         print(f'The letter {letter} is a consonant.')
+#     else:
+#         print('invalid entries')
 
 
-# Call the function
-check_letter()
+# # Call the function
+# check_letter()
 
 
 
@@ -70,18 +70,18 @@ check_letter()
 # - Use `int()` to convert the input to an integer. Ensure to handle any conversion errors gracefully.
 # - Use a conditional statement to check if the age meets the minimum voting age requirement.
 
-def check_voting_eligibility():
-    age = int(input('Please enter your age: '))
+# def check_voting_eligibility():
+#     age = int(input('Please enter your age: '))
 
-    if age >= 18:
-        print('You are eligible to vote')
-    elif age < 1: 
-            print('age can not be less than 1')
-    elif age < 18:
-        print('You are not eligible to vote')
+#     if age >= 18:
+#         print('You are eligible to vote')
+#     elif age < 1: 
+#             print('age can not be less than 1')
+#     elif age < 18:
+#         print('You are not eligible to vote')
     
-# Call the function
-check_voting_eligibility()
+# # Call the function
+# check_voting_eligibility()
 
 
 # Exercise 3: Calculate Dog Years
@@ -102,18 +102,18 @@ check_voting_eligibility()
 # - Convert the string input to an integer using `int()`.
 # - Apply conditional logic to perform the correct age calculation based on the dog's age.
 
-def calculate_dog_years():
-    age = int(input('Input a dogs age: '))
+# def calculate_dog_years():
+#     age = int(input('Input a dogs age: '))
 
-    if age < 3 and age > 0:
-        age = age * 10
-    elif age > 2:
-        age = 20 + (age - 2) * 7
+#     if age < 3 and age > 0:
+#         age = age * 10
+#     elif age > 2:
+#         age = 20 + (age - 2) * 7
 
-    print(age)
+#     print(age)
 
-# Call the function
-calculate_dog_years()
+# # Call the function
+# calculate_dog_years()
 
 # Exercise 4: Weather Advice
 #
@@ -131,22 +131,100 @@ calculate_dog_years()
 # Hints:
 # - Use logical operators (`AND`, `OR`, `NOT`) in your if statements to handle multiple conditions.
 
-def weather_advice():
-    cold = input('Is it cold:').lower()
-    raining = input ('Is it raining:').lower()
+# def weather_advice():
+#     cold = input('Is it cold:').lower()
+#     raining = input ('Is it raining:').lower()
 
 
-    if cold == 'yes' and  raining == "yes":
-        print('Wear a waterproof coat.')
-    elif cold == 'yes' and raining == 'no':
-        print('Wear a warm coat.')
-    elif cold == 'no' and raining == 'yes':
-        print('Carry an umbrella.')
-    elif cold == 'no' and raining == 'no':
-        print('Wear light clothing.')
+#     if cold == 'yes' and  raining == "yes":
+#         print('Wear a waterproof coat.')
+#     elif cold == 'yes' and raining == 'no':
+#         print('Wear a warm coat.')
+#     elif cold == 'no' and raining == 'yes':
+#         print('Carry an umbrella.')
+#     elif cold == 'no' and raining == 'no':
+#         print('Wear light clothing.')
 
-    # Your control flow logic goes here
+#     # Your control flow logic goes here
+
+# # Call the function
+# weather_advice()
+
+
+# Exercise 5: What's the Season?
+#
+# Write a Python function named `determine_season` that figures out the season based on the entered date.
+#
+# Requirements:
+# - The function should first prompt the user to enter the month (as three characters): "Enter the month of the year (Jan - Dec):"
+# - Then, the function should prompt the user to enter the day of the month: "Enter the day of the month:"
+# - Determine the current season based on the date:
+#      - Dec 21 - Mar 19: Winter
+#      - Mar 20 - Jun 20: Spring
+#      - Jun 21 - Sep 21: Summer
+#      - Sep 22 - Dec 20: Fall
+# - Print the season for the entered date in the format: "<Mmm> <dd> is in <season>."
+#
+# Hints:
+# - Use 'in' to check if a string is in a list or tuple.
+# - Adjust the season based on the day of the month when needed.
+# - Ensure to validate input formats and handle unexpected inputs gracefully.
+
+def determine_season():
+    month = input('Enter the month of the year (Jan - Dec):').lower()
+    day = int(input('Enter the day of the month:'))
+
+    
 
 # Call the function
-weather_advice()
+determine_season()
 
+
+# Exercise 6: Number Guessing Game
+#
+# Write a Python function named `guess_number` that allows a user to guess a predetermined number within a range.
+#
+# Requirements:
+# - Set a fixed number as the target for guessing (e.g., 42).
+# - Prompt the user to guess a number within a range (e.g., 1 to 100).
+# - Allow the user to guess up to five times.
+# - After each guess, use conditional statements with AND, OR, and NOT to give the user hints like:
+#   - "Guess is too low" or "Guess is too high."
+#   - "Last chance!" when they are on their fifth guess.
+# - Print "Congratulations, you guessed correctly!" if they guess the number.
+# - Print "Sorry, you failed to guess the number in five attempts." if they do not succeed.
+#
+# Hints:
+# - Use a for loop with a range to limit guesses to five.
+# # - Use logical AND, OR, and NOT to check conditions and provide appropriate feedback.
+
+# def guess_number():
+#     num = 20
+
+#     for i in range(5):
+#         if i == 4:
+#             print('This is your last guess')
+
+#         guess = int(input('Guess a Number: '))
+
+#         if guess == num:
+#             print('Congratulations, you guessed correctly!')
+#             break
+
+#         if guess > num and guess > num + 10:
+#             print("Your guess is too high")
+#         elif guess > num and guess < num + 10:
+#             print("Your guess is greater but close") 
+#         elif guess < num and guess > num - 10:
+#             print("Your guess is less than number but close")
+#         elif guess < num and guess < num + 10:
+#             print("Your guess too low") 
+#         else:
+#             print('Invalid Input')
+
+#         if i == 4 and guess != num:
+#             print('Sorry, you failed to guess the number in five attempts.')
+#             break
+
+# # Call the function
+# guess_number()
